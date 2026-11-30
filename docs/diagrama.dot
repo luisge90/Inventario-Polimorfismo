@@ -1,0 +1,48 @@
+digraph G {
+  graph [rankdir=BT, nodesep=0.5, ranksep=0.9, fontname="Helvetica", bgcolor="white", pad=0.3];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+
+  Producto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF1FB">
+    <tr><td><i>«abstract»</i></td></tr><tr><td><b><i>Producto</i></b></td></tr>
+    <hr/><tr><td align="left"># codigo: String<br align="left"/># nombre: String<br align="left"/># precioBase: double<br align="left"/># stock: int<br align="left"/></td></tr>
+    <hr/><tr><td align="left">+ <i>calcularPrecioFinal(): double</i><br align="left"/>+ <i>getCategoria(): String</i><br align="left"/>+ mostrarInfo(): String<br align="left"/>+ agregarStock(cantidad: int)<br align="left"/>+ agregarStock(cantidad: int, motivo: String)<br align="left"/>+ vender(cantidad: int)<br align="left"/></td></tr></table>>];
+
+  Descontable [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFF4E0">
+    <tr><td><i>«interface»</i></td></tr><tr><td><b>Descontable</b></td></tr>
+    <hr/><tr><td align="left">+ calcularDescuento(): double<br align="left"/></td></tr></table>>];
+
+  Electronico [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><b>Electronico</b></td></tr>
+    <hr/><tr><td align="left">- mesesGarantia: int<br align="left"/></td></tr>
+    <hr/><tr><td align="left">+ calcularPrecioFinal(): double<br align="left"/>+ getCategoria(): String<br align="left"/>+ mostrarInfo(): String<br align="left"/></td></tr></table>>];
+
+  Alimento [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><b>Alimento</b></td></tr>
+    <hr/><tr><td align="left">- fechaCaducidad: LocalDate<br align="left"/></td></tr>
+    <hr/><tr><td align="left">+ diasParaCaducar(): long<br align="left"/>+ calcularDescuento(): double<br align="left"/>+ calcularPrecioFinal(): double<br align="left"/>+ getCategoria(): String<br align="left"/>+ mostrarInfo(): String<br align="left"/></td></tr></table>>];
+
+  Ropa [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#F2F2F2">
+    <tr><td><b>Ropa</b></td></tr>
+    <hr/><tr><td align="left">- talla: String<br align="left"/>- enTemporada: boolean<br align="left"/></td></tr>
+    <hr/><tr><td align="left">+ calcularDescuento(): double<br align="left"/>+ calcularPrecioFinal(): double<br align="left"/>+ getCategoria(): String<br align="left"/>+ mostrarInfo(): String<br align="left"/></td></tr></table>>];
+
+  StockEx [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FCE8E8">
+    <tr><td><b>StockInsuficienteException</b></td></tr>
+    <hr/><tr><td align="left">extends Exception<br align="left"/></td></tr></table>>];
+
+  Main [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#E8F5E9">
+    <tr><td><b>Main</b></td></tr>
+    <hr/><tr><td align="left">+ main(args: String[])<br align="left"/>- ejecutarPruebas()<br align="left"/></td></tr></table>>];
+
+  {rank=same; Electronico; Alimento; Ropa;}
+  {rank=same; Producto; Descontable;}
+
+  Electronico -> Producto [arrowhead=empty];
+  Alimento -> Producto [arrowhead=empty];
+  Ropa -> Producto [arrowhead=empty];
+  Alimento -> Descontable [arrowhead=empty, style=dashed];
+  Ropa -> Descontable [arrowhead=empty, style=dashed];
+  Producto -> StockEx [style=dashed, arrowhead=vee, label=" lanza"];
+  Main -> Producto [style=dashed, arrowhead=vee, label=" usa"];
+}

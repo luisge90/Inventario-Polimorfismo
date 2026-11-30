@@ -1,0 +1,32 @@
+=== INVENTARIO ===
+[E01] Electrónico - Audífonos inalámbricos | Precio base: $800.00 | Precio final: $800.00 | Stock: 15 | Garantía: 6 meses
+[E02] Electrónico - Laptop 14 pulgadas | Precio base: $12000.00 | Precio final: $13200.00 | Stock: 5 | Garantía: 24 meses
+[A01] Alimento - Yogur natural 1 L | Precio base: $45.00 | Precio final: $31.50 | Stock: 30 | Caduca en 2 días
+[A02] Alimento - Arroz 1 kg | Precio base: $32.00 | Precio final: $32.00 | Stock: 50 | Caduca en 180 días
+[R01] Ropa - Chamarra impermeable | Precio base: $1200.00 | Precio final: $960.00 | Stock: 8 | Talla: M | Fuera de temporada
+[R02] Ropa - Playera básica | Precio base: $250.00 | Precio final: $250.00 | Stock: 40 | Talla: L
+Valor total del inventario: $98225.00
+
+=== PRODUCTOS CON DESCUENTO ===
+Yogur natural 1 L: 30 % de descuento
+Arroz 1 kg: 0 % de descuento
+Chamarra impermeable: 20 % de descuento
+Playera básica: 0 % de descuento
+
+=== MOVIMIENTOS DE STOCK ===
+  Entrada de 5 unidades de Playera básica (devolución de cliente)
+  Stock actual de la playera: 55
+  Venta de 2 laptops registrada. Stock: 3
+  ERROR: No hay stock suficiente de Laptop 14 pulgadas: se pidieron 10 y solo hay 3.
+  Operación de venta finalizada.
+
+=== PRUEBAS ===
+  [OK]    Electrónico con 12 meses no lleva cargo
+  [OK]    Electrónico con 24 meses lleva 10 % de cargo
+  [OK]    Alimento por caducar tiene 30 % de descuento
+  [OK]    Alimento fresco conserva su precio
+  [OK]    Ropa en temporada conserva su precio
+  [OK]    Ropa fuera de temporada tiene 20 % de descuento
+  [OK]    La categoría depende del tipo real
+  [OK]    Vender más del stock lanza StockInsuficienteException
+Resultado: 8 pruebas correctas, 0 fallidas.
